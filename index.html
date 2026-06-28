@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A premium, secure, and modern glassmorphic portal for seamless sign-in and registration.">
+  <title>AetherPortal | Sign In & Sign Up</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Decorative background elements -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <div class="portal-container">
+    <!-- Premium glassmorphic card -->
+    <div class="auth-card" id="authCard">
+      
+      <!-- Tab Controls -->
+      <div class="tab-container">
+        <div class="tab-slider" id="tabSlider"></div>
+        <button class="tab-btn active" id="tab-signin" onclick="switchTab('signin')">Sign In</button>
+        <button class="tab-btn" id="tab-signup" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="signin-form" class="auth-form active" onsubmit="handleAuth(event, 'signin')">
+        <div class="header-section">
+          <h1>Welcome Back</h1>
+          <p>Please enter your credentials to access your portal</p>
+        </div>
+
+        <div class="input-group">
+          <input type="email" id="signin-email" required placeholder=" " autocomplete="email">
+          <label for="signin-email"><i class="fa-regular fa-envelope"></i> Email Address</label>
+          <span class="focus-border"></span>
+        </div>
+
+        <div class="input-group password-group">
+          <input type="password" id="signin-password" required placeholder=" " autocomplete="current-password">
+          <label for="signin-password"><i class="fa-regular fa-lock"></i> Password</label>
+          <button type="button" class="pwd-toggle" onclick="togglePasswordVisibility('signin-password', this)">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+          <span class="focus-border"></span>
+        </div>
+
+        <div class="form-actions">
+          <label class="remember-me">
+            <input type="checkbox" id="remember-me">
+            <span class="checkbox-custom"></span>
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-link" onclick="triggerToast('Reset link sent to your email!', 'info')">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="submit-btn" id="signin-submit">
+          <span class="btn-text">Access Portal</span>
+          <span class="btn-loader"></span>
+        </button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signup-form" class="auth-form" onsubmit="handleAuth(event, 'signup')">
+        <div class="header-section">
+          <h1>Create Account</h1>
+          <p>Join the next generation of creative workspace</p>
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="signup-name" required placeholder=" " autocomplete="name">
+          <label for="signup-name"><i class="fa-regular fa-user"></i> Full Name</label>
+          <span class="focus-border"></span>
+        </div>
+
+        <div class="input-group">
+          <input type="email" id="signup-email" required placeholder=" " autocomplete="email">
+          <label for="signup-email"><i class="fa-regular fa-envelope"></i> Email Address</label>
+          <span class="focus-border"></span>
+        </div>
+
+        <div class="input-group password-group">
+          <input type="password" id="signup-password" required placeholder=" " autocomplete="new-password">
+          <label for="signup-password"><i class="fa-regular fa-lock"></i> Password</label>
+          <button type="button" class="pwd-toggle" onclick="togglePasswordVisibility('signup-password', this)">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+          <span class="focus-border"></span>
+          
+          <!-- Password Strength Indicator -->
+          <div class="strength-indicator">
+            <div class="strength-bar-container">
+              <div class="strength-bar" id="strengthBar"></div>
+            </div>
+            <span class="strength-text" id="strengthText">Password Strength</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <label class="remember-me">
+            <input type="checkbox" id="terms-agree" required>
+            <span class="checkbox-custom"></span>
+            <span>I agree to the <a href="#" class="terms-link">Terms & Conditions</a></span>
+          </label>
+        </div>
+
+        <button type="submit" class="submit-btn" id="signup-submit">
+          <span class="btn-text">Generate Identity</span>
+          <span class="btn-loader"></span>
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="divider">
+        <span>or continue with</span>
+      </div>
+
+      <!-- Social Logins -->
+      <div class="social-container">
+        <button class="social-btn google" onclick="socialLogin('Google')" aria-label="Sign in with Google">
+          <i class="fa-brands fa-google"></i>
+          <span>Google</span>
+        </button>
+        <button class="social-btn apple" onclick="socialLogin('Apple')" aria-label="Sign in with Apple">
+          <i class="fa-brands fa-apple"></i>
+          <span>Apple</span>
+        </button>
+        <button class="social-btn github" onclick="socialLogin('GitHub')" aria-label="Sign in with GitHub">
+          <i class="fa-brands fa-github"></i>
+          <span>GitHub</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
